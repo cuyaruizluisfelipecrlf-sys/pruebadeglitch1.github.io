@@ -2,123 +2,298 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <title>Landing Page</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Matrix Landing</title>
+
   <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      color: #00ffcc;
-      overflow: hidden;
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif;}
+    body{background:#fff;color:#111;}
+
+    /* TOPBAR */
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:12px 24px;
+      border-bottom:1px solid #eee;
+      position:sticky;
+      top:0;
+      background:#fff;
+      z-index:10;
     }
 
-    canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: -1;
+    .left-header{
+      display:flex;
+      align-items:center;
+      gap:15px;
     }
 
-    .container {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      flex-direction: column;
-      text-align: center;
+    .logo{
+      width:80px;
+      height:auto;
     }
 
-    h1 {
-      font-size: 3rem;
-      margin-bottom: 20px;
-      text-shadow: 0 0 10px #00ffcc;
+    .brand-text{
+      display:flex;
+      flex-direction:column;
+      line-height:1.2;
     }
 
-    .btn {
-      background: transparent;
-      border: 2px solid #00ffcc;
-      padding: 15px 30px;
-      font-size: 1.2rem;
-      color: #00ffcc;
-      cursor: pointer;
-      border-radius: 10px;
-      transition: 0.3s;
-      text-decoration: none;
+    .brand-text h1{
+      font-weight:800;
+      font-size:20px;
     }
 
-    .btn:hover {
-      background: #00ffcc;
-      color: black;
-      box-shadow: 0 0 20px #00ffcc;
+    .brand-text span{
+      font-size:13px;
+      color:#666;
     }
 
-    .logo {
-      width: 120px;
-      margin-bottom: 20px;
-      filter: drop-shadow(0 0 10px #00ffcc);
+    /* MENU */
+    .menu{
+      font-weight:700;
+      font-size:15px;
+      cursor:pointer;
     }
+
+    /* RIGHT HEADER */
+    .right-header{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .btn-top{
+      font-weight:700;
+      cursor:pointer;
+      padding:6px 10px;
+      border-radius:8px;
+      transition:.3s;
+    }
+
+    .btn-top:hover{background:#f4f4f4;}
+
+    .divider{width:23px;height:1px;background:#ccc;}
+
+    .icon-btn{
+      cursor:pointer;
+      width:22px;
+      height:22px;
+    }
+
+    /* DROPDOWNS */
+    .dropdown{
+      position:absolute;
+      top:55px;
+      right:20px;
+      background:#fff;
+      border:1px solid #eee;
+      border-radius:10px;
+      width:180px;
+      overflow:hidden;
+      max-height:0;
+      transition:.3s ease;
+      opacity:0;
+    }
+
+    .dropdown.active{
+      max-height:200px;
+      opacity:1;
+    }
+
+    .dropdown a{
+      display:block;
+      padding:12px;
+      text-decoration:none;
+      color:#333;
+    }
+
+    .dropdown a:hover{background:#f5f5f5;}
+
+    /* HERO */
+    .hero{
+      text-align:center;
+      padding:50px 20px;
+    }
+
+    .hero h2{
+      font-size:34px;
+      font-weight:800;
+    }
+
+    .hero p{color:#666;margin-top:10px;}
+
+    /* CAROUSEL */
+    .carousel-wrapper{
+      position:relative;
+      width:90%;
+      margin:40px auto;
+      overflow:hidden;
+    }
+
+    .carousel{
+      display:flex;
+      transition:transform .6s ease;
+      width:500%;
+    }
+
+    .slide{
+      display:flex;
+      width:100%;
+      gap:10px;
+    }
+
+    .slide img{
+      width:50%;
+      border-radius:12px;
+      object-fit:cover;
+      height:220px;
+    }
+
+    .nav-btn{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      background:rgba(0,0,0,0.4);
+      border:none;
+      color:#fff;
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      cursor:pointer;
+    }
+
+    .prev{left:-10px;}
+    .next{right:-10px;}
+
+    /* BUTTON WHATSAPP */
+    .cta{
+      display:block;
+      margin:30px auto;
+      padding:15px 25px;
+      background:#4fa3ff;
+      color:#fff;
+      border-radius:10px;
+      text-decoration:none;
+      width:220px;
+      text-align:center;
+      font-weight:700;
+    }
+
   </style>
 </head>
 <body>
-  <canvas id="matrix"></canvas>
 
-  <div class="container">
-    <img src="logo.png" alt="logo" class="logo">
-    <h1>¡Hola de nuevo!</h1>
-    <a class="btn" href="#" onclick="nextPage()">
-      ¿Estás listo para Glitch?
-    </a>
+<div class="topbar">
+
+  <div class="left-header">
+    <img src="logo.png" class="logo">
+    <div class="menu">Menú</div>
+
+    <div class="brand-text">
+      <h1>Luis Felipe Cuya Ruiz</h1>
+      <span>29 años | Administración de empresas</span>
+    </div>
   </div>
 
-  <script>
-    const canvas = document.getElementById('matrix');
-    const ctx = canvas.getContext('2d');
+  <div class="right-header">
 
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    <div class="btn-top" onclick="toggleMenu('loginMenu')">Hola, Inicia sesión</div>
+    <div class="divider"></div>
+    <div class="btn-top">Mi cuenta</div>
+    <div class="divider"></div>
 
-    const letters = '01';
-    const fontSize = 14;
-    const columns = canvas.width / fontSize;
+    <!-- corazón SVG -->
+    <svg class="icon-btn" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
+      <path d="M12 21s-8-4.5-8-11a5 5 0 0 1 8-3 5 5 0 0 1 8 3c0 6.5-8 11-8 11z"/>
+    </svg>
 
-    const drops = [];
-    for (let i = 0; i < columns; i++) {
-      drops[i] = 1;
-    }
+    <div class="divider"></div>
 
-    function draw() {
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    <!-- carrito -->
+    <svg class="icon-btn" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
+      <path d="M6 6h15l-1.5 9h-12z"/>
+      <circle cx="9" cy="21" r="1"/>
+      <circle cx="18" cy="21" r="1"/>
+    </svg>
 
-      ctx.fillStyle = '#00ffcc';
-      ctx.font = fontSize + 'px monospace';
+  </div>
 
-      for (let i = 0; i < drops.length; i++) {
-        const text = letters.charAt(Math.floor(Math.random() * letters.length));
-        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+</div>
 
-        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-          drops[i] = 0;
-        }
+<!-- dropdown login -->
+<div class="dropdown" id="loginMenu">
+  <a href="#">Iniciar sesión</a>
+  <a href="#">Regístrate</a>
+  <a href="#">Mi cuenta</a>
+</div>
 
-        drops[i]++;
-      }
-    }
+<section class="hero">
+  <h2>Diseños premium personalizados</h2>
+  <p>Calidad y elegancia en cada trabajo</p>
+</section>
 
-    setInterval(draw, 35);
+<!-- CAROUSEL -->
+<div class="carousel-wrapper">
+  <button class="nav-btn prev" onclick="move(-1)">‹</button>
 
-    window.addEventListener('resize', () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    });
-  
-    let pageIndex = 1;
+  <div class="carousel" id="carousel">
 
-    function nextPage() {
-      pageIndex++;
-      window.location.href = `pagina${pageIndex}.html`;
-    }
+    <div class="slide">
+      <img src="img1.jpg">
+      <img src="img2.jpg">
+    </div>
 
-  </script>
+    <div class="slide">
+      <img src="img3.jpg">
+      <img src="img4.jpg">
+    </div>
+
+    <div class="slide">
+      <img src="img5.jpg">
+      <img src="img6.jpg">
+    </div>
+
+    <div class="slide">
+      <img src="img7.jpg">
+      <img src="img8.jpg">
+    </div>
+
+    <div class="slide">
+      <img src="img9.jpg">
+      <img src="img1.jpg">
+    </div>
+
+  </div>
+
+  <button class="nav-btn next" onclick="move(1)">›</button>
+</div>
+
+<a class="cta" onclick="whatsapp()">Contacta conmigo</a>
+
+<script>
+
+let index = 0;
+const carousel = document.getElementById("carousel");
+
+function move(dir){
+  index += dir;
+  if(index < 0) index = 4;
+  if(index > 4) index = 0;
+  carousel.style.transform = `translateX(-${index * 100}%)`;
+}
+
+function toggleMenu(id){
+  const el = document.getElementById(id);
+  el.classList.toggle("active");
+}
+
+function whatsapp(){
+  const url = "https://wa.me/51940265054?text=" + encodeURIComponent("Me gustaria saber mas de ti...");
+  window.open(url,"_blank");
+}
+
+</script>
+
 </body>
 </html>
